@@ -1,4 +1,5 @@
 const con = require("./db_connect");
+const bcrypt = require("bcrypt");
 
 async function createUserTable() {
   let sql = `CREATE TABLE IF NOT EXISTS User (
@@ -16,6 +17,41 @@ async function createUserTable() {
 }
 createUserTable()
 
+async function userExists(user) {
+  let sql = `
+    SELECT * FROM User
+    WHERE Username=? OR Email=?
+  `
+  let cuser = await con.query(sql, [user.username, user.email])
+  return cuser[0]
+}
+
+async function register(user) {
+  let cuser = await userExists(user)
+  if(cuser) throw Error("Username or Email already in use!")
+ 
+  let hashedPassword = await bcrypt.hash(user.password, 10)
+ 
+  let sql = `
+    INSERT INTO User(FirstName, LastName, Username, Password, Email, Phone)
+    VALUES(?, ?, ?, ?, ?, ?)
+  `
+  await con.query(sql, [user.firstname, user.lastname, user.username, hashedPassword, user.email, user.phone])
+ 
+  cuser = await userExists(user)
+  return cuser
+}
+
+async function login(user) {
+  let cuser = await userExists(user)
+  if(!cuser) throw Error("Username or email not in use!")
+ 
+  let match = await bcrypt.compare(user.password, cuser.Password)
+  if(!match) throw Error("Password incorrect!")
+ 
+  return cuser
+}
+
 async function getAllUsers() {
   let sql = `
     SELECT * FROM User;
@@ -23,4 +59,4 @@ async function getAllUsers() {
   return await con.query(sql)
 }
 
-module.exports = { getAllUsers }
+module.exports = { getAllUsers, register, login }
