@@ -3,6 +3,7 @@ const app = express();
 const path = require('path');
 
 const userRoutes = require("./server/routes/user");
+const jobRoutes = require("./server/routes/job");
 
 app.use(express.json());
 
@@ -14,6 +15,7 @@ app.use(function(req, res, next) {
 });
 
 app.use("/users", userRoutes);
+app.use("/jobs", jobRoutes);
 
 app.get('/{*splat}', function (req, res) { //I looked and express 5 needs "splat compared to * used in express4"
   res.sendFile(path.resolve(__dirname, 'public', 'login.html'));
