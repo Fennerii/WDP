@@ -113,7 +113,21 @@ async function createJob(job) {
   return await getJob(result.insertId)
 }
 
+async function updateJob(jobId, job) {
+  await getJob(jobId);
 
+  let sql = `
+    UPDATE Job
+    SET Title = ?, Description = ?, Location = ?, PayRate = ?, Expiry = ?, Status = ?, CategoryID = ?
+    WHERE JobID = ?
+  `;
+
+    let result = await con.query(sql, [job.title, job.description, job.location, job.payrate, job.expiry || null, job.status || 'Open', job.categoryID, jobID]);
+
+
+  return await getJob(jobID);
+
+}
 
 
 module.exports = { getJob, createJob }
