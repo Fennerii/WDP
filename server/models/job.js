@@ -41,12 +41,6 @@ async function createTables() {
 }
 createTables()
 
-async function getJob(jobID) {
-  let sql = `
-    SELECT * FROM Job
-    WHERE JobID=?
-  `
-  const con = require("./db_connect");
 
 async function createCategoryTable() {
   let sql = `CREATE TABLE IF NOT EXISTS Category (
@@ -139,12 +133,6 @@ async function deleteJob(jobID){
 }
 
 
-module.exports = { getJob, createJob }
-  let job = await con.query(sql, [jobID])
-  if(!job[0]) throw Error("Job not found!")
-  return job[0]
-}
 
 
-
-module.exports = { getJob, createJob }
+module.exports = {getJob, createJob, updateJob, deleteJob};
