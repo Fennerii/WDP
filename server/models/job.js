@@ -65,8 +65,8 @@ async function createJob(job) {
   return await getJob(result.insertId)
 }
 
-async function updateJob(jobId, job) {
-  await getJob(jobId);
+async function updateJob(JobID, job) {
+  await getJob(jobID);
 
   let sql = `
     UPDATE Job

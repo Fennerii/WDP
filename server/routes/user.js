@@ -30,4 +30,22 @@ router.post('/login', async (req, res) => {
   }
 })
 
+router.put('/update/:id', async (req, res) => {
+  try {
+    const user = await User.updateUser(req.params.id, req.body);
+    res.send({ ...user, Password: undefined });
+  } catch (err) {
+    res.status(401).send({ message: err.message });
+  }
+})
+
+router.delete('/delete/:id', async (req, res) => {
+  try {
+    await User.deleteUser(req.params.id);
+    res.send({ success: "User deleted" });
+  } catch (err) {
+    res.status(401).send({ message: err.message });
+  }
+})
+
 module.exports = router;
