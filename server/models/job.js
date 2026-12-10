@@ -126,7 +126,16 @@ async function updateJob(jobId, job) {
 
 
   return await getJob(jobID);
+}
 
+async function deleteJob(jobID){
+  await getJob(jobID);
+
+  let sql = `
+  DELETE FROM Job
+  WHERE JobID = ?
+  `
+  let result = await con.query(sql, [jobID]);
 }
 
 
@@ -136,19 +145,6 @@ module.exports = { getJob, createJob }
   return job[0]
 }
 
-async function createJob(job) {
-  if(!job.title || !job.description || !job.location || !job.payrate || !job.userID || !job.categoryID) {
-    throw Error("Please fill out all fields!")
-  }
-
-  let sql = `
-    INSERT INTO Job(Title, Description, Location, PayRate, Expiry, UserID, CategoryID)
-    VALUES(?, ?, ?, ?, ?, ?, ?)
-  `
-  let result = await con.query(sql, [job.title, job.description, job.location, job.payrate, job.expiry || null, job.userID, job.categoryID])
-
-  return await getJob(result.insertId)
-}
 
 
 module.exports = { getJob, createJob }
