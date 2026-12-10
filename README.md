@@ -50,17 +50,26 @@ a category can have zero or many jobs in a specific category
 ### Table Structure
 ![DESCRIBE output for the User, Category, and Job tables](public/screenshots/Screenshot%20from%202026-11-04%2000-02-42.png)
 
-###How to run localy
+### How to run localy
 1. Install required software
    - Node.js
    - MySQL server
    - Git
 
 To check if they are installed
-```
-node -v
-npm -v
-mysql --verion
-```
+    ```
+    node -v
+    npm -v
+    mysql --verion
+    ```
+2. Downloading
+    ```
+    git clone https://github.com/Fennerii/WDP.git
+    cd WDP
+    ```
+3. Install Packages
+   ```
+    npm install
+    ````
 
    
