@@ -11,20 +11,44 @@
     <nav>
         <a href="register.html">Register</a> |
         <a href="login.html">Login</a> |
-        <a href="task.html">New Task</a>
     </nav>
 
-    <h1 class="title">New Task</h1>
+    <div>
+        <h1 class="title">New Task</h1>
+    </div>
 
 <div class="container">
     <form id="taskForm">
-        <label for="task">Task:</label>
-        <input type="text" id="task" name="task"><br><br>
+        <label for="title">Title:</label>
+        <img src="/images/2098402.png" class="title-img">
 
-        <input type="submit" value="Add Task" class="btn">
+        <input type="text" id="title" name="title">
+
+        <label for="description">Description:</label>
+        <textarea id="description" name="description"></textarea>
+
+        <label for="location">Location:</label>
+        <input type="text" id="location" name="location">
+
+        <label for="payrate">Pay Rate ($):</label>
+        <input type="number" id="payrate" name="payrate" step="0.01" min="0">
+
+        <label for="expiry">Expires (optional):</label>
+        <input type="date" id="expiry" name="expiry">
+
+        <label for="category">Category:</label>
+        <select id="category" name="category">
+            <option value="1">Junk Removal</option>
+            <option value="2">Pet Sitting</option>
+            <option value="3">Contracting</option>
+            <option value="4">Other</option>
+        </select>
+
+        <input type="submit" value="Task" class="btn">
     </form>
 
-    <img src="/images/2098402.png"
+    <p id="message"></p>
+
 </div>
 </body>
 </html>
