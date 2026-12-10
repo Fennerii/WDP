@@ -68,7 +68,7 @@ To check if they are installed
     cd WDP
     ```
 3. Install Packages
-   ```
+    ```
     npm install
     ```
 
