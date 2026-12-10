@@ -57,19 +57,62 @@ a category can have zero or many jobs in a specific category
    - Git
 
 To check if they are installed
-    ```
-    node -v
-    npm -v
-    mysql --verion
-    ```
-2. Downloading
+ ```
+node -v
+npm -v
+mysql --version
+```
+### 2. Downloading
     ```
     git clone https://github.com/Fennerii/WDP.git
     cd WDP
     ```
-3. Install Packages
+### 3. Install Packages
     ```
     npm install
     ```
+This installs the program's packages
+
+### 4. Create the Database
+
+
+```
+mysql -u root -p
+```
+### 5. Create an .env file
+add this to it (make sure to keep the .env in your gitignore
+```
+MYSQL_HOST=localhost
+MYSQL_USERNAME=root
+MYSQL_PSWD=your_mysql_password
+MYSQL_DB=wdp
+```
+The tables are made via the program, do not need to make them from scratch
+replace your mysql info ^ 
+
+### 6. Start the server
+```
+node index.js
+```
+You should see the log to the console `Server started on port 3000!`
+
+### 7. Open the app
+Go to **http://localhost:3000** in your browser.
+
+1. Click **Register** and create an account.
+2. After registering or logging in, you are taken to the **New Task** page.
+3. Fill out the form and click the button to post a job. The job is saved in the `Job` table.
+
+### Future Features
+- Job Listing Page to communicate with other users
+- Editing images and adding thumbnails to jobs and more chances to uploads
+- Account managemnet
+- application process
+- categories to filter jobs
+- communication via direct messages
+- reputation system
+- actual deployment
+
+Thank you :) 
 
    
